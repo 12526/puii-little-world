@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Puiii's Little World 🌸</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+</head>
+
+<body>
+
+    <div class="garden">
+        <div id="particles"></div>
+        <div class="sky"></div>
+
+        <div class="sun"></div>
+
+
+        <h1 class="welcome">
+            Welcome to your little world, Puiii 🌸
+        </h1>
+
+        <p class="instruction">
+            Tap the picnic basket to discover your gifts.
+        </p>
+        <img src="assets/images/gate.png" class="gateGarden" id="gate" alt="Wooden Gate">
+
+        <img src="assets/images/basket.png" class="basket" id="basket" alt="Picnic Basket" style="display:none;">
+
+        <div class="giftMenu" id="giftMenu">
+
+            <div class="gift" id="photos">
+                📷
+                <span>Photos</span>
+            </div>
+
+            <div class="gift" id="music">
+                <img src="assets/images/cassette.png" class="giftIcon" alt="Cassette">
+                <span>Music</span>
+            </div>
+
+            <div class="gift" id="letter">
+                💌
+                <span>Letter</span>
+            </div>
+
+            <div class="gift" id="heart">
+                🫙
+                <span>Heart Jar</span>
+            </div>
+
+
+
+        </div>
+        <div id="apologyPopup" class="popup">
+
+            <div class="popup-content">
+
+                <h2>💌 Before You Go Further...</h2>
+
+                <p id="apologyText">
+
+                    I'm sorry this gift took a little longer than I wanted.<br><br>
+
+                    It was my first time creating something like this, and I wanted it to be special for you. Every
+                    little detail was made with care, so thank you for waiting.<br><br>
+
+                    Now... welcome to your little world, Piu. 🌸
+
+                </p>
+
+                <br>
+
+                <button id="continueJourney">
+                    🌸 Continue
+                </button>
+
+            </div>
+
+        </div>
+        <div id="heartPopup" class="popup">
+            <div class="popup-content">
+                <h2>💛 Heart Jar 💛</h2>
+
+                <p id="heartMessage">
+                    Click "Next Heart" to discover a little note.
+                </p>
+
+
+            </div>
+
+            <button id="nextHeart">Next Heart ❤️</button>
+
+            <button id="closeHeart">Close</button>
+
+
+        </div>
+        <div id="letterPopup" class="popup">
+
+            <div class="popup-content">
+
+                <h2>💌 A Letter For You</h2>
+
+                <div id="letterText">
+
+                    Dear Puiii,<br><br>
+
+                    Happy Birthday. ❤️<br><br>
+
+                    It's funny how one person can unknowingly become such an important part of someone else's
+                    story.<br><br>
+
+                    Thank you for every smile, every conversation, and every memory I'll always be grateful
+                    for.<br><br>
+
+                    I hope this little world reminds you how special you are.<br><br>
+
+                    Wishing you happiness, laughter, good health, and beautiful memories this year.<br><br>
+
+                    Happy Birthday once again. 🌸
+
+                </div>
+
+                <br>
+
+                <button id="closeLetter">Close</button>
+            </div>
+        </div>
+        <div id="musicPopup" class="popup">
+            <div class="popup-content">
+
+                <h2>🎵 For you</h2>
+
+                <p>Press Play ❤️</p>
+
+                <audio id="birthdaySong" controls>
+                    <source src="assets/music/song.mp3" type="audio/mpeg">
+                    Your browser does not support audio.
+                </audio>
+
+                <br><br>
+
+                <button id="closeMusic">Close</button>
+
+            </div>
+        </div>
+        <div id="photoPopup" class="popup">
+            <div class="popup-content">
+
+                <h2>📷 Good photoss</h2>
+
+                <img id="galleryImage" src="assets/photos/photo1.jpg" class="galleryImage" alt="Memory">
+
+                <br><br>
+
+                <button id="prevPhoto">⬅ Previous</button>
+                <button id="nextPhoto">Next ➡</button>
+                <button id="closePhoto">Close</button>
+
+            </div>
+        </div>
+    </div>
+
+
+
+    <div id="endingPopup" class="popup">
+
+        <div class="popup-content">
+
+            <h2>🌸 The End 🌸</h2>
+
+            <div id="endingText">
+
+                <p>
+                    Thank you for visiting my little world.
+                </p>
+
+                <br>
+
+                <p>
+                    I know it's just a small website, but every page, every flower, and every little surprise was made
+                    with one hope—that it would make you smile.
+                </p>
+
+                <br>
+
+                <p>
+                    Happy Birthday once again, Piu. ❤️
+                </p>
+
+                <br>
+
+                <p><i>"Some gifts end here..."</i></p>
+
+                <p><i>"...but good memories don't."</i> 🌸</p>
+
+                <br>
+
+                <h3>— Arunavo 🌸</h3>
+
+            </div>
+
+            <br>
+
+            <button id="restartJourney">
+                🌸 Restart the Journey
+            </button>
+
+        </div>
+
+    </div>
+    <script>
+
+        const gate = document.getElementById("gate");
+        const basket = document.getElementById("basket");
+        const menu = document.getElementById("giftMenu");
+
+        const apologyPopup = document.getElementById("apologyPopup");
+        const continueJourney = document.getElementById("continueJourney");
+
+        gate.onclick = () => {
+
+            gate.classList.add("open");
+
+            setTimeout(() => {
+
+                gate.style.display = "none";
+
+                apologyPopup.style.display = "flex";
+
+            }, 800);
+
+        };
+
+        continueJourney.onclick = () => {
+
+            apologyPopup.style.display = "none";
+
+            basket.style.display = "block";
+
+        };
+
+        basket.onclick = () => {
+            basket.classList.add("open");
+            menu.classList.toggle("show");
+        };
+
+        const particles = document.getElementById("particles");
+
+        for (let i = 0; i < 80; i++) {
+            const star = document.createElement("div"); star.className = "star";
+            star.style.left = Math.random() * 100 + "vw"; star.style.animationDuration = (5 + Math.random() * 8) + "s";
+            star.style.animationDelay = (Math.random() * 8) + "s"; star.style.opacity = Math.random();
+            particles.appendChild(star);
+        }
+        const messages = [
+
+            "I hope today brings you as many smiles as you've unknowingly given me.",
+
+            "Some people become memories. You became one of my favorite ones.",
+
+            "May your dreams always find the courage to come true.",
+
+            "Keep smiling. The world looks a little brighter when you do.",
+
+            "I hope this little world makes you smile, even if it's just for a moment.",
+
+            "You're one of those people who make ordinary days feel a little brighter.",
+
+            "Thank you for every laugh, every conversation, and every memory.",
+
+            "If this makes you even a little happy, that's a win for me.",
+
+            "You deserve peaceful days, exciting adventures, and countless reasons to smile.",
+
+            "I hope you'll visit this little world again whenever you need a smile.",
+
+            "The flowers here are beautiful, but I still think your smile wins.",
+
+            "May your year be filled with wonderful surprises.",
+
+            "Thank you for being an important chapter in my story.",
+
+            "No matter where life takes us, I'll always wish you the very best.",
+
+            "Whenever life feels a little too loud, this little world will always be here, waiting for you. 🌸"
+
+        ];
+
+        let index = 0;
+
+        const popup = document.getElementById("heartPopup");
+
+        document.getElementById("heart").onclick = () => {
+            popup.style.display = "flex";
+        };
+
+        document.getElementById("nextHeart").onclick = () => {
+
+            if (index < messages.length) {
+                document.getElementById("heartMessage").textContent = messages[index];
+                index++;
+            }
+            else {
+
+                popup.style.display = "none";
+
+                document.getElementById("endingPopup").style.display = "flex";
+
+                document.getElementById("restartJourney").style.display = "inline-block";
+
+                index = 0;
+
+            }
+        };
+
+
+        document.getElementById("closeHeart").onclick = () => {
+            popup.style.display = "none";
+        };
+        const photos = [
+            "assets/photos/photo1.jpg",
+            "assets/photos/photo2.jpg",
+            "assets/photos/photo3.jpg",
+            "assets/photos/photo4.jpg",
+            "assets/photos/photo5.jpg",
+            "assets/photos/photo6.jpg"
+        ];
+
+        let currentPhoto = 0;
+
+        const photoPopup = document.getElementById("photoPopup");
+        const galleryImage = document.getElementById("galleryImage");
+
+        document.getElementById("photos").onclick = () => {
+
+            photoPopup.style.display = "flex";
+
+            galleryImage.src = photos[currentPhoto];
+
+        };
+
+        document.getElementById("nextPhoto").onclick = () => {
+
+            currentPhoto++;
+
+            if (currentPhoto >= photos.length) {
+
+                currentPhoto = 0;
+
+            }
+
+            galleryImage.src = photos[currentPhoto];
+
+        };
+
+        document.getElementById("prevPhoto").onclick = () => {
+
+            currentPhoto--;
+
+            if (currentPhoto < 0) {
+
+                currentPhoto = photos.length - 1;
+
+            }
+
+            galleryImage.src = photos[currentPhoto];
+
+        };
+
+        document.getElementById("closePhoto").onclick = () => {
+
+            photoPopup.style.display = "none";
+
+        };
+        const letterPopup = document.getElementById("letterPopup");
+
+        document.getElementById("letter").onclick = () => {
+
+            letterPopup.style.display = "flex";
+
+        };
+
+        document.getElementById("closeLetter").onclick = () => {
+
+            letterPopup.style.display = "none";
+
+        };
+
+        const musicPopup = document.getElementById("musicPopup");
+        const birthdaySong = document.getElementById("birthdaySong");
+
+        document.getElementById("music").onclick = () => {
+            musicPopup.style.display = "flex";
+            birthdaySong.play();
+        };
+
+        document.getElementById("closeMusic").onclick = () => {
+            birthdaySong.pause();
+            birthdaySong.currentTime = 0;
+            musicPopup.style.display = "none";
+        };
+
+        document.getElementById("restartJourney").onclick = () => {
+
+            window.location.href = "index.html";
+
+        };
+    </script>
+</body>
+
+</html>
